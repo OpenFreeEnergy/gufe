@@ -11,7 +11,6 @@ description = ""
 readme = "README.md"
 license = "MIT"
 license-files = [ "LICENSE" ]
-authors = [ { name = "The OpenFE developers", email = "openfe@omsf.io" } ]
 requires-python = ">=3.11,<3.15"
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -26,13 +25,38 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Chemistry",
 ]
 dynamic = [ "version" ]
+dependencies = [
+  "msgpack",                   # see https://pypi.org/project/msgpack-python/
+  "networkx",
+  "numpy",
+  "openff-interchange>=0.5.4",
+  "openff-toolkit>=0.15.1",
+  "openff-units>=0.4",
+  "openmm",
+  "pint",
+  "pooch>=1.9",                # min needed for https://github.com/fatiando/pooch/issues/502
+  "pydantic>=2.13",
+  "rdkit>=2024.9.1",           # github.com/OpenFreeEnergy/gufe/issues/664
+  "typing-extensions",
+  "zstandard",
+]
 urls = { Homepage = "https://github.com/OpenFreeEnergy/gufe" }
+[[project.authors]]
+name = "The OpenFE developers"
+email = "openfe@omsf.io"
+[project.optional-dependencies]
+test = [
+  "pytest",
+  "pytest-cov",
+  "pytest-xdist",
+]
 
 [tool.setuptools]
-packages.find.where = [ "src" ]
-packages.find.namespaces = false
 include-package-data = true
 zip-safe = false
+[tool.setuptools.packages]
+find.where = [ "src" ]
+find.namespaces = false
 
 [tool.setuptools_scm]
 fallback_version = "0.0.0"
@@ -41,9 +65,11 @@ fallback_version = "0.0.0"
 target-version = "py311"
 line-length = 120
 exclude = [ "src/gufe/vendor/*" ]
-format.docstring-code-format = true
+[tool.ruff.format]
+docstring-code-format = true
+[tool.ruff.lint]
 # Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`)  codes by default.
-lint.select = [
+select = [
   "F",  # Pyflakes
   "I",  # isort
   # "E", # pycodestyle errors
@@ -51,7 +77,7 @@ lint.select = [
   "UP",
   "W",  # pycodestyle warnings
 ]
-lint.ignore = [
+ignore = [
   "E402", # module-level import not at top (conflicts w/ isort)
   "E722", # bare excepts (TODO: we should fix these in a follow-up PR)
   "E731", # lambda expressions (TODO: we should fix these)
@@ -60,8 +86,8 @@ lint.ignore = [
   "F841", # vars assigned but not used (TODO: fix these)
 ]
 # ignore "unused import" error for all __init__.py files
-lint.per-file-ignores."__init__.py" = [ "F401" ]
-lint.isort.known-first-party = [ "gufe" ]
+per-file-ignores."__init__.py" = [ "F401" ]
+isort.known-first-party = [ "gufe" ]
 
 [tool.interrogate]
 fail-under = 0
@@ -71,30 +97,31 @@ color = true
 # possible values for verbose: 0 (minimal output), 1 (-v), 2 (-vv)
 verbose = 2
 
+[tool.pyproject-fmt]
+table_format = "long"
+
 [tool.mypy]
 files = "src/"
 ignore_missing_imports = true
-
-[[tool.mypy.overrides]]
-module = "gufe.vendor.*"
-ignore_errors = true
-
-[[tool.mypy.overrides]]
-module = "rdkit.*"  # TODO: troubleshoot these missing imports, add tests
-follow_imports = "skip"
-follow_imports_for_stubs = true
+overrides = [
+  { module = "gufe.vendor.*", ignore_errors = true },
+  # TODO: troubleshoot these missing imports, add tests
+  { module = "rdkit.*", follow_imports = "skip", follow_imports_for_stubs = true }
+]
 
 [tool.coverage]
-run.omit = [
-  "src/*/_version.py",
-  "src/*/tests/dev/*py",
-  "src/gufe/tests/*",
-  "src/gufe/vendor/*",
-]
-report.exclude_lines = [
+[tool.coverage.report]
+exclude_lines = [
   "-no-cov",
   "\\.\\.\\.",
   "pragma: no cover",
   "pragma: no-cover",
   "raise NotImplementedError",
+]
+[tool.coverage.run]
+omit = [
+  "src/*/_version.py",
+  "src/*/tests/dev/*py",
+  "src/gufe/tests/*",
+  "src/gufe/vendor/*",
 ]
