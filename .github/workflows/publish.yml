@@ -96,7 +96,7 @@ jobs:
             echo "Expected exactly one wheel, found ${#wheels[@]}"
             exit 1
           fi
-          python -m pip install "${wheels[0]}[test]" --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/
+          python -m pip install "${wheels[0]}[test]"
 
       - name: Verify installed wheel version
         env:
@@ -140,7 +140,7 @@ jobs:
     runs-on: ubuntu-latest
 
     environment:
-      name: testpypi
+      name: pypi
 
     # This is the only job that can request an OIDC identity.
     permissions:
@@ -163,5 +163,3 @@ jobs:
 
       - name: Publish distributions to PyPI
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # v1.14.2
-        with:
-          repository-url: https://test.pypi.org/legacy/
