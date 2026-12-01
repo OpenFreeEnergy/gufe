@@ -162,6 +162,26 @@ class TestLigandNetwork(GufeTokenizableTestsMixin):
             assert atommapping.componentA == mol1
             assert atommapping.componentB == mol2
 
+    def test_graph_does_not_require_openff_toolkit(self, simple_network, monkeypatch):
+        # Graph construction should not invoke the optional OpenFF conversion.
+        def fail_to_openff(self):
+            pytest.fail("LigandNetwork.graph must not call to_openff()")
+
+        monkeypatch.setattr(SmallMoleculeComponent, "to_openff", fail_to_openff)
+        graph = simple_network.network.graph
+        assert len(graph.nodes) == simple_network.n_nodes
+        assert len(graph.edges) == simple_network.n_edges
+
+    def test_rdkit_inchikey_matches_openff(self, benzene, phenol, toluene):
+        # Keep the key-generation options in sync with OpenFF's RDKit backend.
+        pytest.importorskip("openff.toolkit")
+        from openff.toolkit.utils import RDKitToolkitWrapper
+
+        for ligand in (benzene, phenol, toluene):
+            rdkit_key = Chem.MolToInchiKey(ligand.to_rdkit(), options="/LargeMolecules /FixedH")
+            openff_key = ligand.to_openff().to_inchikey(True, toolkit_registry=RDKitToolkitWrapper())
+            assert rdkit_key == openff_key
+
     def test_graph_edge_order(self, simple_network):
         # Make sure the ordering of the edges is consistent
         graph = simple_network.network.graph

@@ -7,8 +7,6 @@ dependencies:
   - msgpack-python
   - networkx
   - numpy
-  - openff-toolkit-base >=0.15.1
-  - openff-interchange >=0.5.4
   - openff-units >=0.4.0
   - openmm
   - pint

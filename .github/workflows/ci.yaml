@@ -61,6 +61,9 @@ jobs:
             python=${{ matrix.python-version }}
           init-shell: bash
 
+      - name: "Install optional OpenFF Toolkit for conversion tests"
+        run: micromamba install -y -c conda-forge 'openff-toolkit-base>=0.15.1'
+
       - name: "Install py3Dmol (optional)"
         if: ${{ matrix.py3Dmol == 'yes' }}
         run: micromamba install py3Dmol
@@ -126,6 +129,10 @@ jobs:
           create-args: >-
             python=3.12
           init-shell: bash
+
+      - name: "Verify optional OpenFF Toolkit is absent"
+        run: |
+          python -c "import importlib.util; assert importlib.util.find_spec('openff.toolkit') is None"
 
       - name: "install extra deps"
         run: pip install pipx wheel twine readme-renderer
