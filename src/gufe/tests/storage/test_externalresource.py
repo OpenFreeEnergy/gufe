@@ -174,6 +174,14 @@ class TestMemoryStorage:
         path = "path/to/foo.txt" if expected else "path/to/bar.txt"
         assert self.storage.exists(path) is expected
 
+    @pytest.mark.parametrize("expected", [True, False])
+    def test_contains(self, expected):
+        path = "path/to/foo.txt" if expected else "path/to/bar.txt"
+        if expected:
+            assert path in self.storage
+        else:
+            assert path in self.storage
+
     def test_delete(self):
         # checks internal state
         assert "path/to/foo.txt" in self.storage._data
