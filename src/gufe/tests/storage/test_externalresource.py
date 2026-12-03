@@ -38,7 +38,7 @@ class TestFileStorage:
     )
     def test_exists(self, filename, expected, file_storage):
         assert file_storage.exists(filename) == expected
-        # also test __contains
+        # __contains__ should have identical behavior to exists()
         assert (filename in file_storage) is expected
 
     def test_store_bytes(self, file_storage):
@@ -176,7 +176,7 @@ class TestMemoryStorage:
         path = "path/to/foo.txt" if expected else "path/to/bar.txt"
         assert self.storage.exists(path) is expected
 
-        # also test __contains
+        # __contains__ should have identical behavior to exists()
         assert (path in self.storage) is expected
 
     def test_delete(self):
