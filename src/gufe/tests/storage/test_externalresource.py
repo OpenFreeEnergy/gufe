@@ -180,7 +180,7 @@ class TestMemoryStorage:
         if expected:
             assert path in self.storage
         else:
-            assert path in self.storage
+            assert not path in self.storage
 
     def test_delete(self):
         # checks internal state
