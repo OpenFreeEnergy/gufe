@@ -156,6 +156,9 @@ class ExternalStorage(abc.ABC):
         """
         return self._exists(location)
 
+    def __contains__(self, item) -> bool:
+        return self._exists(item)
+
     def iter_contents(self, prefix="") -> Iterator[str]:
         """Iterate over the labels in this storage.
 
