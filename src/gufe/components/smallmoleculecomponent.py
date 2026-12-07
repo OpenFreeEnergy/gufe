@@ -237,7 +237,7 @@ class SmallMoleculeComponent(ExplicitMoleculeComponent):
         """
         atoms = list(self._rdkit.GetAtoms())
 
-        # _check_partial_charges already enforces that if any atom has the
+        # _check_partial_charges already enforces upon initialization that if any atom has the
         # property, all atoms must have it.
         if not all(atom.HasProp("PartialCharge") for atom in atoms):
             return None
