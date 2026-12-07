@@ -4,6 +4,7 @@ CHANGELOG
 
 .. current developments
 
+
 v1.13.2
 ====================
 
@@ -12,6 +13,8 @@ v1.13.2
 * Improved performance for ``ExternalStorage`` objects (such as ``filestorage`` and ``memorystorage``) membership tests.
   Practically, this means that ``fname in filestorage`` is now equivalent to ``filestorage.exists(fname)`` (`PR #855 <https://github.com/OpenFreeEnergy/gufe/pull/855/>`_).
 
+* Added a ``partial_charges`` property to ``SmallMoleculeComponent`` which
+  returns the molecule's partial charges (or ``None`` if there are none) (`PR #851 <https://github.com/OpenFreeEnergy/gufe/pull/851/>`_).
 
 
 v1.13.1
