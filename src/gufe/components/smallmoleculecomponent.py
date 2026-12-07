@@ -207,10 +207,19 @@ class SmallMoleculeComponent(ExplicitMoleculeComponent):
 
         Note
         ----
-        This is a copy of this object, and modifying the OpenFF copy does not
-        alter the original object.
+        This is a copy of this object, and modifying the OpenFF copy does not alter the original object.
+        The OpenFF Toolkit is an optional dependency.
         """
-        from openff.toolkit.topology import Molecule as OFFMolecule
+        try:
+            from openff.toolkit.topology import Molecule as OFFMolecule
+        except ModuleNotFoundError as exc:
+            if exc.name not in {"openff", "openff.toolkit", "openff.toolkit.topology"}:
+                # Don't hide an unrelated import error
+                raise
+            raise ModuleNotFoundError(
+                "SmallMoleculeComponent.to_openff() requires the optional OpenFF Toolkit. "
+                "Install it with 'conda install -c conda-forge openff-toolkit-base'."
+            ) from exc
 
         m = OFFMolecule.from_rdkit(self._rdkit, allow_undefined_stereo=True, hydrogens_are_explicit=True)
         m.name = self.name

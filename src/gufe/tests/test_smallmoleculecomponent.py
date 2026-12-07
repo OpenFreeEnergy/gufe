@@ -221,6 +221,7 @@ class TestSmallMoleculeComponent(GufeTokenizableTestsMixin, ExplicitMoleculeComp
         else:
             assert new.smiles == "CC"
 
+    @pytest.mark.skipif(not HAS_OFFTK, reason="no openff toolkit available")
     def test_residue_info_roundtrips(self):
         off = openff.toolkit.topology.Molecule.from_smiles("CCO")
         off.generate_conformers(n_conformers=1)
@@ -253,6 +254,12 @@ class TestSmallMoleculeComponent(GufeTokenizableTestsMixin, ExplicitMoleculeComp
         stereo_bonds = [bond for bond in data["bonds"] if bond[3] in [6, 7]]
         # there should be a single stereo bond
         assert len(stereo_bonds) == 1
+
+
+@pytest.mark.skipif(HAS_OFFTK, reason="openff toolkit is installed")
+def test_to_openff_without_optional_toolkit(named_ethane):
+    with pytest.raises(ModuleNotFoundError, match="openff-toolkit-base"):
+        named_ethane.to_openff()
 
 
 @pytest.mark.skipif(not HAS_OFFTK, reason="no openff toolkit available")
@@ -502,6 +509,7 @@ def test_missing_H_warning():
         _ = SmallMoleculeComponent(rdkit=m)
 
 
+@pytest.mark.skipif(not HAS_OFFTK, reason="no openff toolkit available")
 def test_to_openff_5_membered_aromatics():
     # see openfe #278
     m = Chem.MolFromSmiles("c2scnc2C")
