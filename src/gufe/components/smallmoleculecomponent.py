@@ -9,6 +9,9 @@ logger = logging.getLogger("openff.toolkit")
 logger.setLevel(logging.ERROR)
 from typing import Any
 
+import numpy as np
+from openff.units import Quantity
+from openff.units import unit as offunit
 from rdkit import Chem
 
 from ..molhashing import deserialize_numpy, serialize_numpy
@@ -216,6 +219,31 @@ class SmallMoleculeComponent(ExplicitMoleculeComponent):
         m.name = self.name
 
         return m
+
+    @property
+    def partial_charges(self) -> Quantity | None:
+        """Partial charges of this molecule, if any are present.
+
+        Returns
+        -------
+        openff.units.Quantity | None
+            Array of per-atom partial charges in units of elementary charge,
+            or ``None`` if the molecule has no partial charges.
+
+        Note
+        ----
+        Charges are read from the per-atom ``PartialCharge`` properties of the
+        underlying RDKit molecule.
+        """
+        atoms = list(self._rdkit.GetAtoms())
+
+        # _check_partial_charges already enforces upon initialization that if any atom has the
+        # property, all atoms must have it.
+        if not all(atom.HasProp("PartialCharge") for atom in atoms):
+            return None
+
+        charges = np.array([atom.GetDoubleProp("PartialCharge") for atom in atoms], dtype=np.float64)
+        return Quantity(charges, offunit.elementary_charge)
 
     @classmethod
     def from_openff(cls, openff, name: str = ""):
