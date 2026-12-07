@@ -3,8 +3,8 @@ on:
   # Allow for manual trigger of workflow
   workflow_dispatch:
   schedule:
-    # At 07:00 UTC every day
-    - cron: "0 7 * * *"
+    # At 12:15 UTC M/W/F
+    - cron: "15 12 * * 1,3,5"
 
 concurrency:
   group: "${{ github.workflow }}-${{ github.ref }}"
