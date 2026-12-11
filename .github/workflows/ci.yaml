@@ -45,12 +45,12 @@ jobs:
       OE_LICENSE: ${{ github.workspace }}/oe_license.txt
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: "Setup Micromamba"
-        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
+        uses: mamba-org/setup-micromamba@v3.2.1
         with:
           micromamba-binary-path: ~/.local/bin/micromamba
           environment-file: environment.yml
@@ -80,7 +80,7 @@ jobs:
           micromamba list
 
       - name: Cache Pooch data
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: |
             # linux cache location
@@ -99,7 +99,7 @@ jobs:
       - name: codecov
         if: ${{ github.repository == 'OpenFreeEnergy/gufe'
                 && github.event != 'schedule' }}
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
+        uses: codecov/codecov-action@v7.1.1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml
@@ -112,12 +112,12 @@ jobs:
     name: "package build and install test"
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
       - name: "Setup Micromamba"
-        uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
+        uses: mamba-org/setup-micromamba@v3.2.1
         with:
           environment-file: environment.yml
           environment-name: gufe
