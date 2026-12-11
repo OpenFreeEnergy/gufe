@@ -78,14 +78,14 @@ jobs:
       #
       # This requires the glob to resolve to exactly one file.
       - name: Upload wheel
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: dist/*.whl
           archive: false
           if-no-files-found: error
 
       - name: Upload sdist
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: dist/*.tar.gz
           archive: false
