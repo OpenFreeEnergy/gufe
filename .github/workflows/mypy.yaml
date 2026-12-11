@@ -24,9 +24,4 @@ jobs:
         with:
           pixi-version: v0.86.0
           cache: true
-      - run: pixi run test
-
-      - name: "Lint with mypy"
-        run: |
-          mypy --version
-          mypy
+      - run: pixi run lint
