@@ -26,6 +26,16 @@ typing-extensions = "*"
 ipywidgets = "*"  # opt
 zstandard = "*"
 
+[environments.lint]
+no-default-feature = true
+
+[environments.lint.dependencies]
+python="3.12.*"
+rdkit="2025.03.4.*"
+mypy = "*"
+[environments.lint.tasks]
+lint = {cmd="mypy"}
+
 [environments.dev]
 features = ["run"]
 
