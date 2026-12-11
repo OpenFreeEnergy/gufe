@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Download Griffe result
-        uses: actions/download-artifact@v4.3.0
+        uses: actions/download-artifact@v8.0.2
         with:
           name: api-break-result
           run-id: ${{ github.event.workflow_run.id }}
