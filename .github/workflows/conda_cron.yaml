@@ -29,7 +29,7 @@ jobs:
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v6.1.0
         with:
           fetch-depth: 0
           path: gufe_repo
@@ -45,7 +45,7 @@ jobs:
           echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
 
       - name: setup micromamba
-        uses: mamba-org/setup-micromamba@v2
+        uses: mamba-org/setup-micromamba@v2.0.7
         with:
           environment-name: gufe
           cache-environment: true
@@ -63,7 +63,7 @@ jobs:
           init-shell: bash
 
       - name: Cache Pooch data
-        uses: actions/cache@v5
+        uses: actions/cache@v5.1.0
         with:
           path: |
             # linux cache location
