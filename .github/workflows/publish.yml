@@ -110,7 +110,7 @@ jobs:
           persist-credentials: false
 
       - name: Download wheel
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: "*.whl"
           path: dist
@@ -195,14 +195,14 @@ jobs:
 
     steps:
       - name: Download wheel
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: "*.whl"
           path: dist
           merge-multiple: true
 
       - name: Download sdist
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8.0.2
         with:
           pattern: "*.tar.gz"
           path: dist
