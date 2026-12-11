@@ -22,7 +22,7 @@ workflows:
         - 'actions/github-script@v7.1.0'
     '.github/workflows/mypy.yaml':
         - 'actions/checkout@v6.1.0'
-        - 'mamba-org/setup-micromamba@v2.0.7'
+        - 'prefix-dev/setup-pixi@v0.11.3'
     '.github/workflows/publish.yml':
         - 'actions/cache@v5.1.0'
         - 'actions/checkout@v7.0.1'
@@ -118,6 +118,11 @@ dependencies:
         commit: 'sha1-f457c30a868e4760d3a6fcea5f25dc655b8edf39'
         owner_id: 66118895
         repo_id: 595118157
+    'prefix-dev/setup-pixi@v0.11.3':
+        ref: 'v0.11.3'
+        commit: 'sha1-9936258fee697aff89b3fed6ca1f80a382ef694e'
+        owner_id: 111356225
+        repo_id: 686703662
     'pypa/gh-action-pypi-publish@v1.14.2':
         ref: 'v1.14.2'
         commit: 'sha1-dc37677b2e1c63e2034f94d8a5b11f265b73ba33'
