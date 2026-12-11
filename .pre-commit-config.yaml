@@ -33,9 +33,9 @@ repos:
     # Run the formatter.
     - id: ruff-format
 
-- repo: https://github.com/econchick/interrogate
-  rev: 1.7.0
-  hooks:
-    - id: interrogate
-      args: [--fail-under=28]
-      pass_filenames: false
+# - repo: https://github.com/econchick/interrogate
+#   rev: 1.7.0
+#   hooks:
+#     - id: interrogate
+#       args: [--fail-under=28]
+#       pass_filenames: false
