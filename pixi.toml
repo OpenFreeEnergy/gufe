@@ -6,26 +6,54 @@ platforms = ["linux-64", "osx-64", "osx-arm64"]
 [tasks]
 
 [dependencies]
+pydantic = ">=2.13"
+openff-units = ">=0.4.0"
+openff-toolkit-base = ">=0.15.1"
+openmm = "*"
+networkx = "*"
 
-[environments.docs]
+[feature.run.dependencies]
+annotated-types = "*"
+coverage = "*"
+msgpack-python = "*"
+numpy = "*"
+openff-interchange = ">=0.5.4"
+pint = "*"
+pooch = ">=1.9.0"  # min needed for https://github.com/fatiando/pooch/issues/502
+py3dmol = "*"  # opt
+rdkit = ">=2024.09.1"  # github.com/OpenFreeEnergy/gufe/issues/664
+typing-extensions = "*"
+ipywidgets = "*"  # opt
+zstandard = "*"
+
+[environments.lint]
 no-default-feature = true
-channels = ["https://conda.anaconda.org/conda-forge"]
+
+[environments.lint.dependencies]
+python="3.12.*"
+rdkit="2025.03.4.*"
+mypy = "*"
+[environments.lint.tasks]
+lint = {cmd="mypy"}
+
+[environments.dev]
+features = ["run"]
+
+[environments.dev.dependencies]
+pytest = "*"
+pytest-cov = "*"
+pytest-xdist = "*"
 
 [environments.docs.dependencies]
 autodoc-pydantic = ">=2.0"
-pydantic = ">=2.13"
-openff-units = ">=0.4"
-openff-toolkit = ">=0.19.0"
 python = "3.12.*"
 sphinx = "*"
 sphinx-autobuild = "*"  # TODO: make optional
-openmm = "*"
-networkx = "*"
 furo = "*"
 
 [environments.docs.pypi-dependencies]
 gufe = { path = ".", editable = true }
 
 [environments.docs.tasks]
-docs-build = { cmd = "sphinx-build -T -b html . _build/html", cwd = "docs" , description = "Build docs as html with sphinx."}
+docs-build = { cmd = "sphinx-build -T -b html . _build/html && open _build/html/index.html", cwd = "docs" , description = "Build docs as html with sphinx."}
 docs-autobuild = { cmd = "sphinx-autobuild -T -b html . _build/html", cwd = "docs", description = "Serve auto-updating docs with sphinx-autodoc."}

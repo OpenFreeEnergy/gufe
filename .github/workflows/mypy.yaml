@@ -20,26 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6.1.0
-
-      - name: "Setup Micromamba"
-        uses: mamba-org/setup-micromamba@v2.0.7
+      - uses: prefix-dev/setup-pixi@v0.11.3
         with:
-          environment-file: environment.yml
-          environment-name: gufe
-          cache-environment: true
-          cache-downloads: true
-          create-args: >-
-            python=3.12
-            rdkit=2025.03.4
-            mypy
-          init-shell: bash
-
-      - name: "Environment Information"
-        run: |
-          micromamba info
-          micromamba list
-
-      - name: "Lint with mypy"
-        run: |
-          mypy --version
-          mypy
+          pixi-version: v0.86.0
+          cache: true
+      - run: pixi run lint
