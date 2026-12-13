@@ -26,6 +26,13 @@ To install, run
 
 ```conda install -c conda-forge gufe```
 
+OpenFF Toolkit is optional; it is only required when converting SmallMoleculeComponent objects to or from OpenFF molecules.
+Install the optional toolkit from conda-forge with:
+
+    conda install -c conda-forge openff-toolkit-base
+
+The separate openff-units dependency remains required.
+
 ## Authors
 
 The Open Free Energy development team.

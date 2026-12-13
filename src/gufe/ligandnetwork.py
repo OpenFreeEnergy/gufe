@@ -8,6 +8,7 @@ from collections.abc import Iterable
 from itertools import chain
 
 import networkx as nx
+from rdkit import Chem
 
 from gufe import SmallMoleculeComponent
 
@@ -67,15 +68,18 @@ class LigandNetwork(GufeTokenizable):
             # we sort by inchikey which is more stable than gufekey
             # but it's still susceptible to clashes on molecules that are
             # the same but with different properties
-            for node in sorted(
-                self._nodes, key=lambda n: hashlib.md5(n.to_openff().to_inchikey(True).encode()).hexdigest()
-            ):
+            # Match OpenFF's RDKit backend without requiring the optional toolkit.
+            inchikeys = {
+                node: Chem.MolToInchiKey(node.to_rdkit(), options="/LargeMolecules /FixedH") for node in self._nodes
+            }
+            if not all(inchikeys.values()):
+                raise ValueError("RDKit failed to generate an InChIKey for a ligand in this network")
+
+            for node in sorted(self._nodes, key=lambda n: hashlib.md5(inchikeys[n].encode()).hexdigest()):
                 graph.add_node(node)
             for edge in sorted(
                 self._edges,
-                key=lambda e: hashlib.md5(
-                    (e.componentA.to_openff().to_inchikey(True) + e.componentB.to_openff().to_inchikey(True)).encode()
-                ).hexdigest(),
+                key=lambda e: hashlib.md5((inchikeys[e.componentA] + inchikeys[e.componentB]).encode()).hexdigest(),
             ):
                 graph.add_edge(edge.componentA, edge.componentB, object=edge, **edge.annotations)
 
