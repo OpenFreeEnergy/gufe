@@ -52,7 +52,7 @@ jobs:
           echo "Building from commit: $sha"
 
       - name: Set up Python
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with:
           # Just using python to build the package, it can be newer than the software supports
           python-version: "3.15"
@@ -117,7 +117,7 @@ jobs:
           merge-multiple: true
 
       - name: Set up Python
-        uses: actions/setup-python@v7.0.0
+        uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.12"
 
