@@ -36,6 +36,7 @@ jobs:
         include:
           - os: "macos-latest"
             python-version: "3.14"
+            py3Dmol: "yes"
           - os: "ubuntu-latest"
             python-version: "3.12"
             py3Dmol: "yes"
