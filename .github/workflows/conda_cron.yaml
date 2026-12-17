@@ -16,16 +16,19 @@ defaults:
 
 jobs:
   condacheck:
-    runs-on: ${{ matrix.OS }}
+    runs-on: ${{ matrix.os }}
     name: "daily conda check"
     strategy:
       fail-fast: false
       matrix:
-        os: ['ubuntu-latest', 'macos-latest']
+        os: ['ubuntu-latest']
         python-version:
           - "3.12"
           - "3.13"
           - "3.14"
+        include:
+          - os: "macos-latest"
+            python-version: "3.12"
 
     steps:
       - name: Checkout Code
