@@ -10,8 +10,8 @@ on:
       - epic/*
       - release
   schedule:
-    # At 07:00 UTC Daily
-    - cron: "0 7 * * *"
+    # At 07:00 UTC M/W/F
+    - cron: "0 7 * * 1,3,5"
 
 concurrency:
   group: "${{ github.workflow }}-${{ github.ref }}"
@@ -23,7 +23,7 @@ defaults:
 
 jobs:
   tests:
-    runs-on: ${{ matrix.OS }}
+    runs-on: ${{ matrix.os }}
     name: "💻-${{matrix.os }} 🐍-${{ matrix.python-version }} 🎨-${{ matrix.py3Dmol }}"
     strategy:
       fail-fast: false
@@ -33,12 +33,11 @@ jobs:
         python-version:
           - "3.12"
           - "3.13"
-          - "3.14"
         include:
           - os: "macos-latest"
             python-version: "3.14"
           - os: "ubuntu-latest"
-            python-version: "3.12"
+            python-version: "3.14"
             py3Dmol: "yes"
 
     env:
