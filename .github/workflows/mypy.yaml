@@ -24,4 +24,6 @@ jobs:
         with:
           pixi-version: v0.86.0
           cache: true
+          # only write cache for `main` branch to stay under 10gb cache limit
+          cache-write: ${{ github.ref_name == 'main' }}
       - run: pixi run lint
