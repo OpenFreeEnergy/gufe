@@ -26,9 +26,11 @@ typing-extensions = "*"
 ipywidgets = "*"  # opt
 zstandard = "*"
 
+[feature.viz.dependencies]
+py3Dmol = "*"
+
 [environments.lint]
 no-default-feature = true
-
 [environments.lint.dependencies]
 python="3.12.*"
 rdkit="2025.03.4.*"
@@ -37,8 +39,7 @@ mypy = "*"
 lint = {cmd="mypy"}
 
 [environments.dev]
-features = ["run"]
-
+features = ["run", "viz"]
 [environments.dev.dependencies]
 pytest = "*"
 pytest-cov = "*"
@@ -50,10 +51,8 @@ python = "3.12.*"
 sphinx = "*"
 sphinx-autobuild = "*"  # TODO: make optional
 furo = "*"
-
 [environments.docs.pypi-dependencies]
 gufe = { path = ".", editable = true }
-
 [environments.docs.tasks]
 docs-build = { cmd = "sphinx-build -T -b html . _build/html && open _build/html/index.html", cwd = "docs" , description = "Build docs as html with sphinx."}
 docs-autobuild = { cmd = "sphinx-autobuild -T -b html . _build/html", cwd = "docs", description = "Serve auto-updating docs with sphinx-autodoc."}
