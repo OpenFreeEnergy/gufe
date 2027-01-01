@@ -12,7 +12,7 @@ workflows:
     '.github/workflows/conda_cron.yaml':
         - 'actions/cache@v5.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'mamba-org/setup-micromamba@v2.0.7'
+        - 'mamba-org/setup-micromamba@v3.2.1'
     '.github/workflows/griffe-api-break-check.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
@@ -22,7 +22,7 @@ workflows:
         - 'actions/github-script@v9.0.0'
     '.github/workflows/mypy.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'mamba-org/setup-micromamba@v2.0.7'
+        - 'mamba-org/setup-micromamba@v3.2.1'
     '.github/workflows/publish.yml':
         - 'actions/cache@v5.1.0'
         - 'actions/checkout@v7.0.1'
@@ -83,11 +83,6 @@ dependencies:
         repo_id: 200299178
         uses:
             - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
-    'mamba-org/setup-micromamba@v2.0.7':
-        ref: 'v2.0.7'
-        commit: 'sha1-add3a49764cedee8ee24e82dfde87f5bc2914462'
-        owner_id: 66118895
-        repo_id: 595118157
     'mamba-org/setup-micromamba@v3.2.1':
         ref: 'v3.2.1'
         commit: 'sha1-f457c30a868e4760d3a6fcea5f25dc655b8edf39'
