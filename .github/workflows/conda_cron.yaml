@@ -48,7 +48,7 @@ jobs:
           echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
 
       - name: setup micromamba
-        uses: mamba-org/setup-micromamba@v2.0.7
+        uses: mamba-org/setup-micromamba@v3.2.1
         with:
           environment-name: gufe
           cache-environment: true
